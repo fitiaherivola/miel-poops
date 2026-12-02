@@ -15,6 +15,11 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         {{ __('Dashboard') }}
                     </x-nav-link>
+                    @can('viewAny', \App\Models\Rucher::class)
+                        <x-nav-link :href="route('ruchers.index')" :active="request()->routeIs('ruchers.*')">
+                            Ruchers
+                        </x-nav-link>
+                    @endcan
                 </div>
             </div>
 
@@ -70,6 +75,11 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 {{ __('Dashboard') }}
             </x-responsive-nav-link>
+            @can('viewAny', \App\Models\Rucher::class)
+                <x-responsive-nav-link :href="route('ruchers.index')" :active="request()->routeIs('ruchers.*')">
+                    Ruchers
+                </x-responsive-nav-link>
+            @endcan
         </div>
 
         <!-- Responsive Settings Options -->
