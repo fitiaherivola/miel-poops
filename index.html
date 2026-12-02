@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miel Poops</title>
+<meta name="description" content="Maquette fonctionnelle de Miel Poops, plateforme de gestion d'exploitations apicoles.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 46'%3E%3Cpath d='M20 2l17 10v22L20 44 3 34V12z' fill='%23F4A100'/%3E%3Cpath d='M20 12l9 5v10l-9 5-9-5V17z' fill='%2314291D'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<a class="skip" href="#view">Aller au contenu</a>
+<div id="login" hidden></div>
+<div id="app" hidden>
+  <aside id="side"></aside>
+  <div class="main">
+    <header id="top" class="top"></header>
+    <main id="view" tabindex="-1"></main>
+  </div>
+</div>
+<div id="scrim"></div>
+<aside id="drawer" aria-hidden="true" aria-label="Détails"></aside>
+<dialog id="dlg"></dialog>
+<div id="toasts" aria-live="polite"></div>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
