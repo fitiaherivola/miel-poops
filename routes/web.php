@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ColonieController;
+use App\Http\Controllers\ProduitController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RucheController;
 use App\Http\Controllers\RucherController;
@@ -27,6 +28,11 @@ Route::middleware(['auth', 'verified', 'role:responsable,agent'])->group(functio
 
     Route::resource('ruches', RucheController::class)
         ->parameters(['ruches' => 'ruche']);
+
+    Route::resource('produits', ProduitController::class)
+        ->parameters(['produits' => 'produit']);
+    Route::patch('produits/{produit}/archivage', [ProduitController::class, 'archivage'])
+        ->name('produits.archivage');
 
     Route::post('ruches/{ruche}/colonies', [ColonieController::class, 'store'])
         ->name('ruches.colonies.store');
