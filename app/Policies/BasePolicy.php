@@ -17,7 +17,7 @@ abstract class BasePolicy
     protected function memeExploitation(User $user, Model $ressource): bool
     {
         return $user->exploitation_id !== null
-            && $user->exploitation_id === $ressource->exploitation_id;
+            && (int) $user->exploitation_id === (int) $ressource->exploitation_id;
     }
 
     public function viewAny(User $user): bool
