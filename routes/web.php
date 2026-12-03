@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ColonieController;
+use App\Http\Controllers\MouvementStockController;
 use App\Http\Controllers\ProduitController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RucheController;
@@ -33,6 +34,11 @@ Route::middleware(['auth', 'verified', 'role:responsable,agent'])->group(functio
         ->parameters(['produits' => 'produit']);
     Route::patch('produits/{produit}/archivage', [ProduitController::class, 'archivage'])
         ->name('produits.archivage');
+
+    Route::get('mouvements', [MouvementStockController::class, 'index'])->name('mouvements.index');
+    Route::post('produits/{produit}/entrees', [MouvementStockController::class, 'entree'])->name('produits.entrees.store');
+    Route::post('produits/{produit}/sorties', [MouvementStockController::class, 'sortie'])->name('produits.sorties.store');
+    Route::post('produits/{produit}/ajustements', [MouvementStockController::class, 'ajustement'])->name('produits.ajustements.store');
 
     Route::post('ruches/{ruche}/colonies', [ColonieController::class, 'store'])
         ->name('ruches.colonies.store');

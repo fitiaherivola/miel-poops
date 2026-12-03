@@ -27,6 +27,9 @@
                         <x-nav-link :href="route('produits.index')" :active="request()->routeIs('produits.*')">
                             Produits
                         </x-nav-link>
+                        <x-nav-link :href="route('mouvements.index')" :active="request()->routeIs('mouvements.*')">
+                            Mouvements
+                        </x-nav-link>
                     @endcan
                 </div>
             </div>
@@ -94,6 +97,9 @@
             @can('viewAny', \App\Models\Produit::class)
                 <x-responsive-nav-link :href="route('produits.index')" :active="request()->routeIs('produits.*')">
                     Produits
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('mouvements.index')" :active="request()->routeIs('mouvements.*')">
+                    Mouvements
                 </x-responsive-nav-link>
             @endcan
         </div>

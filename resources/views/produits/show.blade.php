@@ -35,6 +35,12 @@
                 @endunless
             </div>
 
+            @can('create', \App\Models\MouvementStock::class)
+                @if ($produit->actif)
+                    @include('produits._formulaires-stock')
+                @endif
+            @endcan
+
             @include('produits._mouvements')
         </div>
     </div>
