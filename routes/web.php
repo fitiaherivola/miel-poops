@@ -1,6 +1,8 @@
 <?php
 
+use App\Http\Controllers\ColonieController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RucheController;
 use App\Http\Controllers\RucherController;
 use Illuminate\Support\Facades\Route;
 
@@ -22,6 +24,14 @@ Route::middleware('auth')->group(function () {
 Route::middleware(['auth', 'verified', 'role:responsable,agent'])->group(function () {
     Route::resource('ruchers', RucherController::class)
         ->parameters(['ruchers' => 'rucher']);
+
+    Route::resource('ruches', RucheController::class)
+        ->parameters(['ruches' => 'ruche']);
+
+    Route::post('ruches/{ruche}/colonies', [ColonieController::class, 'store'])
+        ->name('ruches.colonies.store');
+    Route::patch('colonies/{colonie}/terminer', [ColonieController::class, 'terminer'])
+        ->name('colonies.terminer');
 });
 
 require __DIR__.'/auth.php';
