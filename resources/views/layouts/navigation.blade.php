@@ -19,6 +19,9 @@
                         <x-nav-link :href="route('ruchers.index')" :active="request()->routeIs('ruchers.*')">
                             Ruchers
                         </x-nav-link>
+                        <x-nav-link :href="route('ruches.index')" :active="request()->routeIs('ruches.*')">
+                            Ruches
+                        </x-nav-link>
                     @endcan
                 </div>
             </div>
@@ -78,6 +81,9 @@
             @can('viewAny', \App\Models\Rucher::class)
                 <x-responsive-nav-link :href="route('ruchers.index')" :active="request()->routeIs('ruchers.*')">
                     Ruchers
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('ruches.index')" :active="request()->routeIs('ruches.*')">
+                    Ruches
                 </x-responsive-nav-link>
             @endcan
         </div>

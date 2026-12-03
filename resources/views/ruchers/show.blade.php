@@ -40,7 +40,7 @@
                     <tbody class="divide-y divide-gray-100">
                         @forelse ($rucher->ruches as $ruche)
                             <tr>
-                                <td class="px-4 py-3 font-mono">{{ $ruche->code }}</td>
+                                <td class="px-4 py-3 font-mono"><a class="text-indigo-600 hover:underline" href="{{ route('ruches.show', $ruche) }}">{{ $ruche->code }}</a></td>
                                 <td class="px-4 py-3">{{ $ruche->type->label() }}</td>
                                 <td class="px-4 py-3">{{ $ruche->statut->label() }}</td>
                                 <td class="px-4 py-3">{{ $ruche->colonieActive?->identifiant ?? '—' }}</td>
