@@ -6,14 +6,17 @@ use App\Enums\CategorieOperation;
 use App\Enums\OrigineMouvement;
 use App\Enums\Role;
 use App\Enums\StatutCampagne;
+use App\Models\Campagne;
 use App\Models\Exploitation;
 use App\Models\Produit;
+use App\Models\Recolte;
 use App\Models\Rucher;
 use App\Models\User;
 use App\Services\ActiviteService;
 use App\Services\CampagneService;
 use App\Services\ColonieService;
 use App\Services\FinanceService;
+use App\Services\RecolteService;
 use App\Services\RucheService;
 use App\Services\StockService;
 use Illuminate\Database\Seeder;
@@ -25,7 +28,7 @@ use Illuminate\Support\Facades\DB;
  * pour respecter les mêmes règles que l'application. Peut être relancé sans doublon.
  *
  * Cible l'exploitation « Miel Poops Test » si elle existe, sinon la crée.
- * Comptes : responsable@mielpoops.test et agent@mielpoops.test (mot de passe : password).
+ * Comptes de test : voir le README.
  */
 class DemoSeeder extends Seeder
 {
@@ -51,8 +54,10 @@ class DemoSeeder extends Seeder
             $responsable = $this->compte('responsable@mielpoops.test', 'Responsable Démo', Role::Responsable, $exploitation);
             $agent = $this->compte('agent@mielpoops.test', 'Agent Démo', Role::Agent, $exploitation);
 
+            $this->compte('admin@mielpoops.test', 'Administrateur Démo', Role::Administrateur, null);
+
             if (Rucher::withoutGlobalScopes()->where('exploitation_id', $exploitation->id)->where('code', 'DEMO-R1')->exists()) {
-                $this->command?->info('Données de démonstration déjà présentes.');
+                $this->completer($responsable, $agent);
 
                 return;
             }
@@ -62,13 +67,14 @@ class DemoSeeder extends Seeder
 
             try {
                 $this->remplir($responsable, $agent);
+                $this->completer($responsable, $agent);
             } finally {
                 $utilisateurPrecedent ? Auth::setUser($utilisateurPrecedent) : Auth::forgetUser();
             }
         });
     }
 
-    private function compte(string $email, string $nom, Role $role, Exploitation $exploitation): User
+    private function compte(string $email, string $nom, Role $role, ?Exploitation $exploitation): User
     {
         $user = User::firstOrNew(['email' => $email]);
 
@@ -80,11 +86,48 @@ class DemoSeeder extends Seeder
         $user->forceFill([
             'role' => $role,
             'actif' => true,
-            'exploitation_id' => $exploitation->id,
+            'exploitation_id' => $exploitation?->id,
             'email_verified_at' => now(),
         ])->save();
 
         return $user;
+    }
+
+    /** Récoltes et opérations étalées sur plusieurs mois, pour les graphiques. Ajoutées une seule fois. */
+    private function completer(User $responsable, User $agent): void
+    {
+        $exploitation = $responsable->exploitation_id;
+        $campagne = Campagne::withoutGlobalScopes()->where('exploitation_id', $exploitation)->where('code', 'DEMO-C2')->first();
+        $miel = Produit::withoutGlobalScopes()->where('exploitation_id', $exploitation)->where('code', 'DEMO-MIEL')->first();
+
+        if (! $campagne || ! $miel || Recolte::withoutGlobalScopes()->where('campagne_id', $campagne->id)->exists()) {
+            return;
+        }
+
+        $precedent = Auth::user();
+        Auth::setUser($responsable);
+
+        try {
+            if ($campagne->statut === StatutCampagne::EnCours) {
+                foreach ([[45, 28], [30, 42], [12, 55], [3, 37]] as [$jours, $quantite]) {
+                    app(RecolteService::class)->enregistrer($agent, [
+                        'campagne_id' => $campagne->id,
+                        'produit_id' => $miel->id,
+                        'date_recolte' => now()->subDays($jours)->toDateString(),
+                        'quantite' => $quantite,
+                    ]);
+                }
+            }
+
+            $finance = app(FinanceService::class);
+            foreach ([6 => [380000, 90000], 5 => [620000, 150000], 4 => [450000, 110000], 2 => [700000, 210000], 1 => [830000, 160000]] as $recul => [$recette, $depense]) {
+                $date = now()->startOfMonth()->subMonths($recul)->addDays(10);
+                $finance->enregistrerRecette($responsable, $recette, CategorieOperation::VenteMiel, 'Vente de miel (démo)', [], $date);
+                $finance->enregistrerDepense($responsable, $depense, $recul % 2 ? CategorieOperation::MainOeuvre : CategorieOperation::Transport, 'Charges (démo)', [], $date);
+            }
+        } finally {
+            $precedent ? Auth::setUser($precedent) : Auth::forgetUser();
+        }
     }
 
     private function remplir(User $responsable, User $agent): void

@@ -11,6 +11,47 @@ récoltes, ventes et finances, avec isolation stricte des données entre exploit
 ## Stack
 PHP / Laravel · MySQL · Blade · API REST (Sanctum)
 
+## Installation
+
+```bash
+composer install
+npm install
+npm run build
+php artisan migrate
+php artisan db:seed
+php artisan serve
+```
+
+## Comptes de test
+
+Créés par `php artisan db:seed`, **uniquement pour le développement local** (rien n'est créé en production).
+Mot de passe de tous les comptes : `password`
+
+| Rôle | E-mail | Ce qu'il voit |
+|------|--------|---------------|
+| Administrateur | `admin@mielpoops.test` | Tableau de bord plateforme, gestion des utilisateurs, aucune donnée métier |
+| Responsable | `responsable@mielpoops.test` | Pilotage : finances, récoltes, stocks, campagnes et toute la gestion |
+| Agent | `agent@mielpoops.test` | Ses activités, saisie d'activités et de récoltes, consultation |
+
+## API REST
+
+Authentification par jeton (Sanctum). Envoyer `Accept: application/json`.
+
+| Méthode | URL | Rôle |
+|---------|-----|------|
+| POST | `/api/login` (`email`, `password`) | tous |
+| GET | `/api/me` | connecté |
+| POST | `/api/logout` | connecté |
+| GET | `/api/ruchers`, `/api/ruches`, `/api/ruches/{id}`, `/api/campagnes`, `/api/produits`, `/api/activites` | responsable, agent |
+| POST | `/api/activites` | responsable, agent |
+
+Exemple (PowerShell) :
+
+```powershell
+$r = Invoke-RestMethod -Method Post http://127.0.0.1:8000/api/login -Body @{email='agent@mielpoops.test'; password='password'}
+Invoke-RestMethod http://127.0.0.1:8000/api/ruches -Headers @{Authorization="Bearer $($r.token)"; Accept='application/json'}
+```
+
 ## Plan de développement
 1. Analyse, règles de gestion, MCD
 2. Installation Laravel, authentification, rôles
