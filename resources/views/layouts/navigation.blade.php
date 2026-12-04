@@ -15,6 +15,11 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         Tableau de bord
                     </x-nav-link>
+                    @if (Auth::user()->isAdministrateur())
+                        <x-nav-link :href="route('admin.utilisateurs.index')" :active="request()->routeIs('admin.*')">
+                            Utilisateurs
+                        </x-nav-link>
+                    @endif
                     @can('viewAny', \App\Models\Rucher::class)
                         <x-nav-link :href="route('ruchers.index')" :active="request()->routeIs('ruchers.*')">
                             Ruchers
@@ -95,6 +100,11 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 Tableau de bord
             </x-responsive-nav-link>
+            @if (Auth::user()->isAdministrateur())
+                <x-responsive-nav-link :href="route('admin.utilisateurs.index')" :active="request()->routeIs('admin.*')">
+                    Utilisateurs
+                </x-responsive-nav-link>
+            @endif
             @can('viewAny', \App\Models\Rucher::class)
                 <x-responsive-nav-link :href="route('ruchers.index')" :active="request()->routeIs('ruchers.*')">
                     Ruchers

@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\ActiviteController;
+use App\Http\Controllers\Admin\UtilisateurController;
 use App\Http\Controllers\CampagneController;
 use App\Http\Controllers\ColonieController;
 use App\Http\Controllers\DashboardController;
@@ -62,6 +63,12 @@ Route::middleware(['auth', 'verified', 'role:responsable,agent'])->group(functio
         ->name('ruches.colonies.store');
     Route::patch('colonies/{colonie}/terminer', [ColonieController::class, 'terminer'])
         ->name('colonies.terminer');
+});
+
+Route::middleware(['auth', 'verified', 'role:administrateur'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('utilisateurs', [UtilisateurController::class, 'index'])->name('utilisateurs.index');
+    Route::post('utilisateurs', [UtilisateurController::class, 'store'])->name('utilisateurs.store');
+    Route::patch('utilisateurs/{utilisateur}/etat', [UtilisateurController::class, 'basculer'])->name('utilisateurs.basculer');
 });
 
 require __DIR__.'/auth.php';
