@@ -7,6 +7,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MouvementStockController;
 use App\Http\Controllers\ProduitController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RecolteController;
 use App\Http\Controllers\RucheController;
 use App\Http\Controllers\RucherController;
 use Illuminate\Support\Facades\Route;
@@ -45,6 +46,9 @@ Route::middleware(['auth', 'verified', 'role:responsable,agent'])->group(functio
     Route::resource('activites', ActiviteController::class)
         ->parameters(['activites' => 'activite'])
         ->only(['index', 'create', 'store', 'show']);
+
+    Route::get('recoltes', [RecolteController::class, 'index'])->name('recoltes.index');
+    Route::post('recoltes', [RecolteController::class, 'store'])->name('recoltes.store');
 
     Route::resource('campagnes', CampagneController::class)
         ->parameters(['campagnes' => 'campagne'])
