@@ -17,6 +17,11 @@ class EnsureUserIsActive
         $user = $request->user();
 
         if ($user && ! $user->actif) {
+            // API : pas de session, on refuse simplement la requête.
+            if ($request->is('api/*')) {
+                return response()->json(['message' => 'Compte désactivé.'], 403);
+            }
+
             Auth::guard('web')->logout();
 
             $request->session()->invalidate();
