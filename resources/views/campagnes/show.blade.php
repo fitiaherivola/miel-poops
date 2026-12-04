@@ -62,7 +62,12 @@
             @endif
 
             <div class="bg-white shadow-sm sm:rounded-lg overflow-x-auto">
-                <h3 class="px-4 py-3 font-semibold text-gray-800">Activités de la campagne</h3>
+                <div class="px-4 py-3 flex items-center justify-between">
+                    <h3 class="font-semibold text-gray-800">Activités de la campagne</h3>
+                    @if ($statut === StatutCampagne::EnCours)
+                        <a class="text-sm text-indigo-600 hover:underline" href="{{ route('activites.create', ['campagne_id' => $campagne->id]) }}">Nouvelle activité</a>
+                    @endif
+                </div>
                 <table class="min-w-full divide-y divide-gray-200 text-sm">
                     <thead class="bg-gray-50 text-left text-gray-600">
                         <tr>
@@ -76,7 +81,7 @@
                         @forelse ($activites as $activite)
                             <tr>
                                 <td class="px-4 py-3">{{ $activite->date_activite->format('d/m/Y') }}</td>
-                                <td class="px-4 py-3">{{ $activite->type->label() }}</td>
+                                <td class="px-4 py-3"><a class="text-indigo-600 hover:underline" href="{{ route('activites.show', $activite) }}">{{ $activite->type->label() }}</a></td>
                                 <td class="px-4 py-3">{{ $activite->ruche?->code ?? '—' }}</td>
                                 <td class="px-4 py-3">{{ $activite->user?->name ?? '—' }}</td>
                             </tr>

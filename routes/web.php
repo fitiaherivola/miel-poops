@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\ActiviteController;
 use App\Http\Controllers\CampagneController;
 use App\Http\Controllers\ColonieController;
 use App\Http\Controllers\MouvementStockController;
@@ -40,6 +41,10 @@ Route::middleware(['auth', 'verified', 'role:responsable,agent'])->group(functio
     Route::post('produits/{produit}/entrees', [MouvementStockController::class, 'entree'])->name('produits.entrees.store');
     Route::post('produits/{produit}/sorties', [MouvementStockController::class, 'sortie'])->name('produits.sorties.store');
     Route::post('produits/{produit}/ajustements', [MouvementStockController::class, 'ajustement'])->name('produits.ajustements.store');
+
+    Route::resource('activites', ActiviteController::class)
+        ->parameters(['activites' => 'activite'])
+        ->only(['index', 'create', 'store', 'show']);
 
     Route::resource('campagnes', CampagneController::class)
         ->parameters(['campagnes' => 'campagne'])
