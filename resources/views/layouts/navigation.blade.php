@@ -11,9 +11,9 @@
                 </div>
 
                 <!-- Navigation Links -->
-                <div class="hidden space-x-4 sm:-my-px sm:ms-8 xl:flex">
+                <div class="hidden space-x-3 sm:-my-px sm:ms-8 xl:flex">
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                        Tableau de bord
+                        Accueil
                     </x-nav-link>
                     @if (Auth::user()->isAdministrateur())
                         <x-nav-link :href="route('admin.exploitations.index')" :active="request()->routeIs('admin.exploitations.*')">
@@ -61,9 +61,16 @@
 
             <!-- Settings Dropdown -->
             <div class="hidden xl:flex lg:items-center lg:ms-6">
+                @php $nonLues = Auth::user()->unreadNotifications()->count(); @endphp
+                <a href="{{ route('notifications.index') }}" class="me-3 whitespace-nowrap text-sm text-gray-200 hover:text-white">
+                    Alertes
+                    @if ($nonLues)
+                        <span class="ms-1 rounded-full bg-miel px-2 text-xs font-bold text-propolis">{{ $nonLues }}</span>
+                    @endif
+                </a>
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
-                        <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-200 bg-forest-2 hover:text-white focus:outline-none transition ease-in-out duration-150">
+                        <button class="inline-flex items-center whitespace-nowrap px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-200 bg-forest-2 hover:text-white focus:outline-none transition ease-in-out duration-150">
                             <div>{{ Auth::user()->name }}</div>
 
                             <div class="ms-1">
@@ -113,7 +120,7 @@
     <div :class="{'block': open, 'hidden': ! open}" class="hidden xl:hidden bg-white">
         <div class="pt-2 pb-3 space-y-1">
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                Tableau de bord
+                Accueil
             </x-responsive-nav-link>
             @if (Auth::user()->isAdministrateur())
                 <x-responsive-nav-link :href="route('admin.exploitations.index')" :active="request()->routeIs('admin.exploitations.*')">
@@ -166,6 +173,7 @@
             </div>
 
             <div class="mt-3 space-y-1">
+                <x-responsive-nav-link :href="route('notifications.index')">Alertes ({{ $nonLues }})</x-responsive-nav-link>
                 @if (Auth::user()->isResponsable())
                     <x-responsive-nav-link :href="route('equipe.index')">Mon équipe</x-responsive-nav-link>
                 @endif
