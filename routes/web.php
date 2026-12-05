@@ -3,6 +3,7 @@
 use App\Http\Controllers\ActiviteController;
 use App\Http\Controllers\Admin\UtilisateurController;
 use App\Http\Controllers\CampagneController;
+use App\Http\Controllers\ClientController;
 use App\Http\Controllers\ColonieController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MouvementStockController;
@@ -11,6 +12,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\RecolteController;
 use App\Http\Controllers\RucheController;
 use App\Http\Controllers\RucherController;
+use App\Http\Controllers\VenteController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
@@ -50,6 +52,11 @@ Route::middleware(['auth', 'verified', 'role:responsable,agent'])->group(functio
 
     Route::get('recoltes', [RecolteController::class, 'index'])->name('recoltes.index');
     Route::post('recoltes', [RecolteController::class, 'store'])->name('recoltes.store');
+
+    foreach (['clients' => ClientController::class, 'ventes' => VenteController::class] as $nom => $controleur) {
+        Route::get($nom, [$controleur, 'index'])->name("{$nom}.index");
+        Route::post($nom, [$controleur, 'store'])->name("{$nom}.store");
+    }
 
     Route::resource('campagnes', CampagneController::class)
         ->parameters(['campagnes' => 'campagne'])

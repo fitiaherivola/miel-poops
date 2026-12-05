@@ -11,7 +11,7 @@
                 </div>
 
                 <!-- Navigation Links -->
-                <div class="hidden space-x-5 sm:-my-px sm:ms-8 lg:flex">
+                <div class="hidden space-x-4 sm:-my-px sm:ms-8 xl:flex">
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         Tableau de bord
                     </x-nav-link>
@@ -45,11 +45,19 @@
                             Mouvements
                         </x-nav-link>
                     @endcan
+                    @can('viewAny', \App\Models\Vente::class)
+                        <x-nav-link :href="route('ventes.index')" :active="request()->routeIs('ventes.*')">
+                            Ventes
+                        </x-nav-link>
+                        <x-nav-link :href="route('clients.index')" :active="request()->routeIs('clients.*')">
+                            Clients
+                        </x-nav-link>
+                    @endcan
                 </div>
             </div>
 
             <!-- Settings Dropdown -->
-            <div class="hidden lg:flex lg:items-center lg:ms-6">
+            <div class="hidden xl:flex lg:items-center lg:ms-6">
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
                         <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-200 bg-forest-2 hover:text-white focus:outline-none transition ease-in-out duration-150">
@@ -83,7 +91,7 @@
             </div>
 
             <!-- Hamburger -->
-            <div class="-me-2 flex items-center lg:hidden">
+            <div class="-me-2 flex items-center xl:hidden">
                 <button @click="open = ! open" class="inline-flex items-center justify-center p-2 rounded-md text-gray-400 hover:text-gray-500 hover:bg-gray-100 focus:outline-none focus:bg-gray-100 focus:text-gray-500 transition duration-150 ease-in-out">
                     <svg class="h-6 w-6" stroke="currentColor" fill="none" viewBox="0 0 24 24">
                         <path :class="{'hidden': open, 'inline-flex': ! open }" class="inline-flex" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
@@ -95,7 +103,7 @@
     </div>
 
     <!-- Responsive Navigation Menu -->
-    <div :class="{'block': open, 'hidden': ! open}" class="hidden lg:hidden bg-white">
+    <div :class="{'block': open, 'hidden': ! open}" class="hidden xl:hidden bg-white">
         <div class="pt-2 pb-3 space-y-1">
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 Tableau de bord
@@ -128,6 +136,14 @@
                 </x-responsive-nav-link>
                 <x-responsive-nav-link :href="route('mouvements.index')" :active="request()->routeIs('mouvements.*')">
                     Mouvements
+                </x-responsive-nav-link>
+            @endcan
+            @can('viewAny', \App\Models\Vente::class)
+                <x-responsive-nav-link :href="route('ventes.index')" :active="request()->routeIs('ventes.*')">
+                    Ventes
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('clients.index')" :active="request()->routeIs('clients.*')">
+                    Clients
                 </x-responsive-nav-link>
             @endcan
         </div>
