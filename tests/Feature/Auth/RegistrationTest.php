@@ -23,9 +23,17 @@ class RegistrationTest extends TestCase
             'email' => 'test@example.com',
             'password' => 'password',
             'password_confirmation' => 'password',
+            'exploitation_nom' => 'Rucher du test',
+            'localisation' => 'Antsirabe',
+            'type' => 'familiale',
+            // Une tentative d'élévation de privilèges est ignorée.
+            'role' => 'administrateur',
         ]);
 
         $this->assertAuthenticated();
         $response->assertRedirect(route('dashboard', absolute: false));
+        $user = auth()->user();
+        $this->assertTrue($user->isResponsable());
+        $this->assertSame('Rucher du test', $user->exploitation->nom);
     }
 }
