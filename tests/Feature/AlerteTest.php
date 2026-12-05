@@ -32,7 +32,9 @@ class AlerteTest extends TestCase
         $this->assertSame(0, $agent->unreadNotifications()->count() + $etranger->unreadNotifications()->count());
 
         $this->actingAs($responsable)->get('/notifications')->assertOk()->assertSee('Stock critique');
-        $this->patch('/notifications');
+        $id = $responsable->notifications()->firstOrFail()->id;
+        $this->actingAs($etranger)->get("/notifications/{$id}")->assertNotFound();
+        $this->actingAs($responsable)->get("/notifications/{$id}")->assertRedirect("/produits/{$produit->id}");
         $this->assertSame(0, $responsable->unreadNotifications()->count());
     }
 

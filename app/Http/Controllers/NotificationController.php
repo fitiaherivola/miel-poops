@@ -16,6 +16,15 @@ class NotificationController extends Controller
         ]);
     }
 
+    /** Marque l'alerte comme lue puis ouvre l'élément concerné. */
+    public function ouvrir(Request $request, string $id): RedirectResponse
+    {
+        $notification = $request->user()->notifications()->findOrFail($id);
+        $notification->markAsRead();
+
+        return redirect($notification->data['lien']);
+    }
+
     public function toutLire(Request $request): RedirectResponse
     {
         $request->user()->unreadNotifications()->update(['read_at' => now()]);

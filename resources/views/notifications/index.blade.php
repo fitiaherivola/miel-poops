@@ -16,7 +16,7 @@
             <ul class="divide-y divide-gray-100 rounded-xl bg-white shadow-sm text-sm">
                 @forelse ($notifications as $notification)
                     <li class="flex flex-wrap justify-between gap-2 px-5 py-3 {{ $notification->read_at ? 'text-gray-500' : 'font-semibold' }}">
-                        <a class="hover:underline" href="{{ $notification->data['lien'] }}">{{ $notification->data['message'] }}</a>
+                        <a class="hover:underline" href="{{ route('notifications.ouvrir', $notification->id) }}">{{ $notification->data['message'] }}</a>
                         <span class="text-gray-400 font-normal">{{ $notification->created_at->format('d/m/Y H:i') }}</span>
                     </li>
                 @empty
