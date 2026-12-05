@@ -30,7 +30,7 @@ Mot de passe de tous les comptes : `password`
 | Rôle | E-mail | Ce qu'il voit |
 |------|--------|---------------|
 | Administrateur | `admin@mielpoops.test` | Tableau de bord plateforme, gestion des utilisateurs, aucune donnée métier |
-| Responsable | `responsable@mielpoops.test` | Pilotage : finances, récoltes, stocks, campagnes et toute la gestion |
+| Responsable | `responsable@mielpoops.test` | Pilotage : finances, récoltes, ventes, clients, stocks, campagnes et toute la gestion |
 | Agent | `agent@mielpoops.test` | Ses activités, saisie d'activités et de récoltes, consultation |
 
 ## API REST

@@ -7,6 +7,7 @@ use App\Enums\OrigineMouvement;
 use App\Enums\Role;
 use App\Enums\StatutCampagne;
 use App\Models\Campagne;
+use App\Models\Client;
 use App\Models\Exploitation;
 use App\Models\Produit;
 use App\Models\Recolte;
@@ -19,6 +20,7 @@ use App\Services\FinanceService;
 use App\Services\RecolteService;
 use App\Services\RucheService;
 use App\Services\StockService;
+use App\Services\VenteService;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -58,6 +60,7 @@ class DemoSeeder extends Seeder
 
             if (Rucher::withoutGlobalScopes()->where('exploitation_id', $exploitation->id)->where('code', 'DEMO-R1')->exists()) {
                 $this->completer($responsable, $agent);
+                $this->ventes($responsable);
 
                 return;
             }
@@ -68,6 +71,7 @@ class DemoSeeder extends Seeder
             try {
                 $this->remplir($responsable, $agent);
                 $this->completer($responsable, $agent);
+                $this->ventes($responsable);
             } finally {
                 $utilisateurPrecedent ? Auth::setUser($utilisateurPrecedent) : Auth::forgetUser();
             }
@@ -124,6 +128,34 @@ class DemoSeeder extends Seeder
                 $date = now()->startOfMonth()->subMonths($recul)->addDays(10);
                 $finance->enregistrerRecette($responsable, $recette, CategorieOperation::VenteMiel, 'Vente de miel (démo)', [], $date);
                 $finance->enregistrerDepense($responsable, $depense, $recul % 2 ? CategorieOperation::MainOeuvre : CategorieOperation::Transport, 'Charges (démo)', [], $date);
+            }
+        } finally {
+            $precedent ? Auth::setUser($precedent) : Auth::forgetUser();
+        }
+    }
+
+    /** Clients et ventes de démonstration, ajoutés une seule fois. */
+    private function ventes(User $responsable): void
+    {
+        $exploitation = $responsable->exploitation_id;
+        $miel = Produit::withoutGlobalScopes()->where('exploitation_id', $exploitation)->where('code', 'DEMO-MIEL')->first();
+
+        if (! $miel || ! $miel->actif || (float) $miel->quantite_disponible < 40
+            || Client::withoutGlobalScopes()->where('exploitation_id', $exploitation)->where('nom', 'Épicerie Soa')->exists()) {
+            return;
+        }
+
+        $precedent = Auth::user();
+        Auth::setUser($responsable);
+
+        try {
+            foreach ([['Épicerie Soa', 'Antsirabe', 20, 21], ['Hôtel des Thermes', 'Antsirabe', 12, 8], ['Coopérative Tantely', 'Ambositra', 8, 2]] as [$nom, $ville, $quantite, $jours]) {
+                $client = Client::create(['nom' => $nom, 'adresse' => $ville]);
+                app(VenteService::class)->enregistrer($responsable, [
+                    'client_id' => $client->id,
+                    'date_vente' => now()->subDays($jours)->toDateString(),
+                    'categorie' => CategorieOperation::VenteMiel->value,
+                ], [['produit_id' => $miel->id, 'quantite' => $quantite, 'prix_unitaire' => 18000]]);
             }
         } finally {
             $precedent ? Auth::setUser($precedent) : Auth::forgetUser();
