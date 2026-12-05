@@ -1,11 +1,13 @@
 <?php
 
 use App\Http\Controllers\ActiviteController;
+use App\Http\Controllers\Admin\ExploitationController;
 use App\Http\Controllers\Admin\UtilisateurController;
 use App\Http\Controllers\CampagneController;
 use App\Http\Controllers\ClientController;
 use App\Http\Controllers\ColonieController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EquipeController;
 use App\Http\Controllers\MouvementStockController;
 use App\Http\Controllers\ProduitController;
 use App\Http\Controllers\ProfileController;
@@ -26,6 +28,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+// Équipe : le responsable gère les agents de sa propre exploitation.
+Route::middleware(['auth', 'verified', 'role:responsable'])->group(function () {
+    Route::get('equipe', [EquipeController::class, 'index'])->name('equipe.index');
+    Route::post('equipe', [EquipeController::class, 'store'])->name('equipe.store');
+    Route::patch('equipe/{agent}/etat', [EquipeController::class, 'basculer'])->name('equipe.basculer');
 });
 
 // Unités de production : accessibles aux responsables et agents (les droits fins sont dans les Policies).
@@ -73,6 +82,9 @@ Route::middleware(['auth', 'verified', 'role:responsable,agent'])->group(functio
 });
 
 Route::middleware(['auth', 'verified', 'role:administrateur'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('exploitations', [ExploitationController::class, 'index'])->name('exploitations.index');
+    Route::post('exploitations', [ExploitationController::class, 'store'])->name('exploitations.store');
+    Route::patch('exploitations/{exploitation}/etat', [ExploitationController::class, 'basculer'])->name('exploitations.basculer');
     Route::get('utilisateurs', [UtilisateurController::class, 'index'])->name('utilisateurs.index');
     Route::post('utilisateurs', [UtilisateurController::class, 'store'])->name('utilisateurs.store');
     Route::patch('utilisateurs/{utilisateur}/etat', [UtilisateurController::class, 'basculer'])->name('utilisateurs.basculer');

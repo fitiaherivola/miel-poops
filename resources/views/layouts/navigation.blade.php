@@ -16,7 +16,10 @@
                         Tableau de bord
                     </x-nav-link>
                     @if (Auth::user()->isAdministrateur())
-                        <x-nav-link :href="route('admin.utilisateurs.index')" :active="request()->routeIs('admin.*')">
+                        <x-nav-link :href="route('admin.exploitations.index')" :active="request()->routeIs('admin.exploitations.*')">
+                            Exploitations
+                        </x-nav-link>
+                        <x-nav-link :href="route('admin.utilisateurs.index')" :active="request()->routeIs('admin.utilisateurs.*')">
                             Utilisateurs
                         </x-nav-link>
                     @endif
@@ -72,6 +75,10 @@
                     </x-slot>
 
                     <x-slot name="content">
+                        @if (Auth::user()->isResponsable())
+                            <x-dropdown-link :href="route('equipe.index')">Mon équipe</x-dropdown-link>
+                        @endif
+
                         <x-dropdown-link :href="route('profile.edit')">
                             Profil
                         </x-dropdown-link>
@@ -109,7 +116,10 @@
                 Tableau de bord
             </x-responsive-nav-link>
             @if (Auth::user()->isAdministrateur())
-                <x-responsive-nav-link :href="route('admin.utilisateurs.index')" :active="request()->routeIs('admin.*')">
+                <x-responsive-nav-link :href="route('admin.exploitations.index')" :active="request()->routeIs('admin.exploitations.*')">
+                    Exploitations
+                </x-responsive-nav-link>
+                <x-responsive-nav-link :href="route('admin.utilisateurs.index')" :active="request()->routeIs('admin.utilisateurs.*')">
                     Utilisateurs
                 </x-responsive-nav-link>
             @endif
@@ -156,6 +166,9 @@
             </div>
 
             <div class="mt-3 space-y-1">
+                @if (Auth::user()->isResponsable())
+                    <x-responsive-nav-link :href="route('equipe.index')">Mon équipe</x-responsive-nav-link>
+                @endif
                 <x-responsive-nav-link :href="route('profile.edit')">
                     Profil
                 </x-responsive-nav-link>
