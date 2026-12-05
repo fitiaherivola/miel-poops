@@ -50,4 +50,22 @@ class AlerteTest extends TestCase
 
         $this->assertSame(1, $responsable->unreadNotifications()->count());
     }
+
+    public function test_l_echeance_apparait_a_l_ecran_sans_commande_et_ne_revient_pas_apres_lecture(): void
+    {
+        $this->withoutVite();
+        $a = Exploitation::factory()->create();
+        $responsable = User::factory()->responsable($a)->create();
+        $rucher = Rucher::factory()->create(['exploitation_id' => $a->id]);
+        Campagne::factory()->create(['rucher_id' => $rucher->id, 'date_fin_prevue' => today()->addDays(3)]);
+        Campagne::factory()->create(['date_fin_prevue' => today()->addDays(3)]); // autre exploitation
+
+        $this->actingAs($responsable)->get('/dashboard')->assertOk()->assertSee('arrive à échéance');
+        $this->assertSame(1, $responsable->notifications()->count());
+
+        $this->patch('/notifications');
+        $this->get('/dashboard')->assertOk();
+        $this->assertSame(1, $responsable->notifications()->count());
+        $this->assertDatabaseCount('notifications', 1);
+    }
 }

@@ -35,7 +35,7 @@ Mot de passe de tous les comptes : `password`
 
 ## Alertes
 
-Les responsables reçoivent une alerte (menu « Alertes ») quand un stock passe sous son seuil ou qu'une campagne se termine.
+Les responsables reçoivent une alerte (cloche en haut à droite) quand un stock passe sous son seuil, qu'une campagne se termine ou qu'elle arrive à échéance. Les échéances sont vérifiées à chaque affichage : les commandes ci-dessous sont facultatives.
 
 ```bash
 php artisan alertes:generer   # génère tout de suite les alertes de stock et d'échéance

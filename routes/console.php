@@ -1,7 +1,5 @@
 <?php
 
-use App\Enums\StatutCampagne;
-use App\Models\Campagne;
 use App\Models\Produit;
 use App\Services\AlerteService;
 use Illuminate\Foundation\Inspiring;
@@ -20,11 +18,7 @@ Artisan::command('alertes:generer', function (AlerteService $alertes) {
             $total += $alertes->stockCritique($produit);
         });
 
-    Campagne::where('statut', StatutCampagne::EnCours->value)
-        ->whereDate('date_fin_prevue', '<=', today()->addDays(7))
-        ->each(function (Campagne $campagne) use ($alertes, &$total) {
-            $total += $alertes->campagneBientotEchue($campagne);
-        });
+    $total += $alertes->echeances();
 
     $this->info("{$total} alerte(s) créée(s).");
 })->purpose('Génère les alertes de stock et d\'échéance de campagne')->dailyAt('06:00');
