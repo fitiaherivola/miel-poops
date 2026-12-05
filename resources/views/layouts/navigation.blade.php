@@ -52,8 +52,8 @@
                         <x-nav-link :href="route('ventes.index')" :active="request()->routeIs('ventes.*')">
                             Ventes
                         </x-nav-link>
-                        <x-nav-link :href="route('clients.index')" :active="request()->routeIs('clients.*')">
-                            Clients
+                        <x-nav-link :href="route('rapports.index')" :active="request()->routeIs('rapports.*')">
+                            Rapports
                         </x-nav-link>
                     @endcan
                 </div>
@@ -78,6 +78,7 @@
 
                     <x-slot name="content">
                         @if (Auth::user()->isResponsable())
+                            <x-dropdown-link :href="route('clients.index')">Clients</x-dropdown-link>
                             <x-dropdown-link :href="route('equipe.index')">Mon équipe</x-dropdown-link>
                         @endif
 
@@ -155,8 +156,8 @@
                 <x-responsive-nav-link :href="route('ventes.index')" :active="request()->routeIs('ventes.*')">
                     Ventes
                 </x-responsive-nav-link>
-                <x-responsive-nav-link :href="route('clients.index')" :active="request()->routeIs('clients.*')">
-                    Clients
+                <x-responsive-nav-link :href="route('rapports.index')" :active="request()->routeIs('rapports.*')">
+                    Rapports
                 </x-responsive-nav-link>
             @endcan
         </div>
@@ -170,6 +171,7 @@
 
             <div class="mt-3 space-y-1">
                 @if (Auth::user()->isResponsable())
+                    <x-responsive-nav-link :href="route('clients.index')">Clients</x-responsive-nav-link>
                     <x-responsive-nav-link :href="route('equipe.index')">Mon équipe</x-responsive-nav-link>
                 @endif
                 <x-responsive-nav-link :href="route('profile.edit')">

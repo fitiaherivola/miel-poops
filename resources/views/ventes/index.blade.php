@@ -8,6 +8,8 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-6">
             <x-flash />
 
+            <p class="text-sm"><a class="text-indigo-600 underline" href="{{ route('clients.index') }}">Gérer les clients</a></p>
+
             @if ($clients->isEmpty() || $produits->isEmpty())
                 <p class="rounded-xl bg-white p-4 text-sm text-gray-600 shadow-sm">
                     Pour saisir une vente, il faut au moins un <a class="text-indigo-600 underline" href="{{ route('clients.index') }}">client</a> et un produit fini.

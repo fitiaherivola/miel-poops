@@ -44,6 +44,10 @@ php artisan schedule:work     # exécute la tâche chaque jour à 06:00 (en loca
 
 En production, ajouter au cron : `* * * * * php artisan schedule:run`.
 
+## Rapport annuel (responsable)
+
+Menu « Rapports » : chiffre d'affaires et évolution sur la même période, projection, résultat et taux de marge, meilleurs produits et clients, rentabilité par campagne, rendement par rucher, autonomie des stocks, export CSV. Les définitions des calculs sont en tête de `app/Services/RapportService.php`.
+
 ## API REST
 
 Authentification par jeton (Sanctum). Envoyer `Accept: application/json`.

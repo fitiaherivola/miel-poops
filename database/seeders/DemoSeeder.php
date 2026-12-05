@@ -9,6 +9,7 @@ use App\Enums\StatutCampagne;
 use App\Models\Campagne;
 use App\Models\Client;
 use App\Models\Exploitation;
+use App\Models\OperationFinanciere;
 use App\Models\Produit;
 use App\Models\Recolte;
 use App\Models\Rucher;
@@ -61,6 +62,7 @@ class DemoSeeder extends Seeder
             if (Rucher::withoutGlobalScopes()->where('exploitation_id', $exploitation->id)->where('code', 'DEMO-R1')->exists()) {
                 $this->completer($responsable, $agent);
                 $this->ventes($responsable);
+                $this->anneePrecedente($responsable);
 
                 return;
             }
@@ -72,6 +74,7 @@ class DemoSeeder extends Seeder
                 $this->remplir($responsable, $agent);
                 $this->completer($responsable, $agent);
                 $this->ventes($responsable);
+                $this->anneePrecedente($responsable);
             } finally {
                 $utilisateurPrecedent ? Auth::setUser($utilisateurPrecedent) : Auth::forgetUser();
             }
@@ -131,6 +134,24 @@ class DemoSeeder extends Seeder
             }
         } finally {
             $precedent ? Auth::setUser($precedent) : Auth::forgetUser();
+        }
+    }
+
+    /** Ventes et charges de l'année précédente, pour la comparaison du rapport annuel. Une seule fois. */
+    private function anneePrecedente(User $responsable): void
+    {
+        if (OperationFinanciere::withoutGlobalScopes()->where('exploitation_id', $responsable->exploitation_id)
+            ->where('libelle', 'Vente de miel (démo N-1)')->exists()) {
+            return;
+        }
+
+        $finance = app(FinanceService::class);
+        $annee = (int) now()->year - 1;
+
+        foreach ([3 => 310000, 4 => 420000, 6 => 380000, 8 => 1250000, 9 => 540000, 11 => 900000, 12 => 460000] as $mois => $montant) {
+            $date = now()->setDate($annee, $mois, 12);
+            $finance->enregistrerRecette($responsable, $montant, CategorieOperation::VenteMiel, 'Vente de miel (démo N-1)', [], $date);
+            $finance->enregistrerDepense($responsable, (int) ($montant / 4), CategorieOperation::MainOeuvre, 'Charges (démo N-1)', [], $date);
         }
     }
 

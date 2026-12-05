@@ -12,6 +12,7 @@ use App\Http\Controllers\MouvementStockController;
 use App\Http\Controllers\NotificationController;
 use App\Http\Controllers\ProduitController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RapportController;
 use App\Http\Controllers\RecolteController;
 use App\Http\Controllers\RucheController;
 use App\Http\Controllers\RucherController;
@@ -36,6 +37,8 @@ Route::middleware('auth')->group(function () {
 
 // Équipe : le responsable gère les agents de sa propre exploitation.
 Route::middleware(['auth', 'verified', 'role:responsable'])->group(function () {
+    Route::get('rapports', [RapportController::class, 'index'])->name('rapports.index');
+    Route::get('rapports/export', [RapportController::class, 'export'])->name('rapports.export');
     Route::get('equipe', [EquipeController::class, 'index'])->name('equipe.index');
     Route::post('equipe', [EquipeController::class, 'store'])->name('equipe.store');
     Route::patch('equipe/{agent}/etat', [EquipeController::class, 'basculer'])->name('equipe.basculer');
