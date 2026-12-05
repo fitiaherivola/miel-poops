@@ -33,6 +33,17 @@ Mot de passe de tous les comptes : `password`
 | Responsable | `responsable@mielpoops.test` | Pilotage : finances, récoltes, ventes, clients, stocks, campagnes et toute la gestion |
 | Agent | `agent@mielpoops.test` | Ses activités, saisie d'activités et de récoltes, consultation |
 
+## Alertes
+
+Les responsables reçoivent une alerte (menu « Alertes ») quand un stock passe sous son seuil ou qu'une campagne se termine.
+
+```bash
+php artisan alertes:generer   # génère tout de suite les alertes de stock et d'échéance
+php artisan schedule:work     # exécute la tâche chaque jour à 06:00 (en local)
+```
+
+En production, ajouter au cron : `* * * * * php artisan schedule:run`.
+
 ## API REST
 
 Authentification par jeton (Sanctum). Envoyer `Accept: application/json`.
